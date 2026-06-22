@@ -1,38 +1,26 @@
-FRM_COLOR = '#0d0d0d'
-TXT_COLOR_1 = '#99ff66'
-TXT_COLOR_2 = '#ffffff'
-TXT_COLOR_3 = '#ffff00'
-BTN_COLOR_1 = '#99ff66'
-BTN_COLOR_2 = '#ffffff'
-BTN_COLOR_3 = '#000000'
+COLOR_DARK = '#0d0a0c'
+COLOR_LIME = '#99ff66'
+COLOR_BLACK = '#000000'
+COLOR_WHITE = '#ffffff'
 
-BTN_PARAMS = {
-    "height": 50,
-    "corner_radius": 50,
-    "fg_color": BTN_COLOR_1,
-    "hover_color": BTN_COLOR_2,
-    "text_color": BTN_COLOR_3,
-    "font": ('Constantia', 20)
+FONT_VERY_LARGE = ('Constantia', 35, 'bold')
+FONT_LARGE = ('Constantia', 30)
+FONT_MEDIUM = ('Constantia', 25)
+FONT_SMALL = ('Constantia', 20)
+
+ENT_PARAMS = {
+    'width': 100,
+    'height': 30,
+    'border_width': 0,
+    'corner_radius': 40,
+    'justify': 'c',
+    'font': FONT_LARGE
 }
 
-MSG_PARAMS = {
-    "width": 300,
-    "height": 150,
-    "title": 'Ошибочка',
-    "icon": 'info',
-    "justify": 'center',
-    "button_color": BTN_COLOR_2,
-    "button_hover_color": BTN_COLOR_1,
-    "button_text_color": BTN_COLOR_3
-}
-
-ENTRY_PARAMS = {
-    "width": 500,
-    "height": 30,
-    "corner_radius": 40,
-    "justify": 'c',
-    "text_color": TXT_COLOR_1,
-    "font": ('Cambria', 27)
+ENT_PLACE = {
+    'relx': 0.5,
+    'rely': 0.28,
+    'anchor': 'c'
 }
 
 BALL_PARAMS = {
@@ -44,6 +32,84 @@ BALL_PARAMS = {
     "hover_color": 'red',
 }
 
+BALL_PLACE = {
+    'relx': 0.5,
+    'rely': 0.7,
+    'anchor': 'c'
+}
+
+LBL_PARAMS = {
+    'text': 'Хочешь сыграть снова?',
+    'text_color': COLOR_WHITE,
+    'font': FONT_LARGE
+}
+
+LBL_PLACE = {
+    'relx': 0.5,
+    'rely': 0.4,
+    'anchor': 'c'
+}
+
+BTN_PARAMS = {
+    'height': 50,
+    'width': 50,
+    'corner_radius': 25,
+    'fg_color': COLOR_LIME,
+    'hover_color': COLOR_WHITE,
+    'text_color': COLOR_BLACK,
+    'font': FONT_SMALL
+}
+
+MSG_PARAMS = {
+    'width': 300,
+    'height': 150,
+    'title': 'Ошибочка',
+    'icon': 'info',
+    'justify': 'center',
+    'button_color': COLOR_WHITE,
+    'button_hover_color': COLOR_LIME,
+    'button_text_color': COLOR_BLACK
+}
+
+STATIC_PAGES_DATA = {
+    'GreetingsPage': {
+        'labels': [
+            ('Приветствую тебя!', COLOR_WHITE, FONT_LARGE, 0.5, 0.2),
+            ('Я - Магический шар', COLOR_LIME, FONT_LARGE, 0.5, 0.4),
+            ('Хочешь сыграть?', COLOR_WHITE, FONT_LARGE, 0.5, 0.6)
+        ],
+        'buttons': [
+            ('Выйти', 'end_game', 0.35, 0.8),
+            ('Давай!', 'RulesPage', 0.65, 0.8)
+        ]
+    },
+    'RulesPage': {
+        'labels': [
+            ('Задай мне любой вопрос...', COLOR_WHITE, FONT_LARGE, 0.5, 0.2),
+            ('О прошлом, о будущем, о настоящем...', COLOR_LIME, FONT_LARGE, 0.5, 0.4),
+            ('И получи свой судьбоносный ответ', COLOR_WHITE, FONT_LARGE, 0.5, 0.6)
+        ],
+        'buttons': [
+            ('Отлично', 'create_game', 0.5, 0.8)
+        ]
+    }
+}
+
+GAME_PAGE_DATA = {
+    'labels': [
+        ('Введи свой вопрос...', COLOR_LIME, FONT_MEDIUM, 0.5, 0.15),
+        ('...и нажми на шар...', COLOR_WHITE, FONT_MEDIUM, 0.5, 0.4),
+
+    ]
+}
+
+FINAL_PAGE_DATA = {
+        'buttons': [
+            ('Выйти', 'end_game', 0.35, 0.6),
+            ('Давай!', 'create_game', 0.65, 0.6)
+        ]
+}
+
 ERROR_MESSAGES = {
     'empty': 'В поле пусто',
     'too_short': 'Слишком мало символов',
@@ -52,6 +118,25 @@ ERROR_MESSAGES = {
 }
 
 GAME_MESSAGES = {
+    'waiting': [
+        'Жду ответа от Вселенной...', 'Посылаю запрос в космос...',
+        'Звёзды просят немного подождать...', 'Дай-ка подумать...',
+        'Получаю твой ответ...'
+    ],
+    'loading': [
+        'Генерирую цикл...',
+        'Создаю всё с нуля...',
+        'Очищаю всё лишнее...',
+        'Отлично! Начинаем...',
+        'Дай мне пару секундочек!'
+    ],
+    'farewell': [
+        'До новых встреч!',
+        'Заглядывай ко мне ещё!',
+        'Был рад поработать с тобой!',
+        'Ты это, заходи, если что...',
+        'Надеюсь, еще увидимся!'
+    ],
     'answers': [
         'Бесспорно', 'Предрешено', 'Никаких сомнений',
         'Определённо да', 'Можешь быть уверен в этом',
@@ -62,25 +147,6 @@ GAME_MESSAGES = {
         'Сконцентрируйся и спроси опять', 'Даже не думай',
         'Мой ответ - нет', 'По моим данным - нет',
         'Перспективы не очень хорошие', 'Весьма сомнительно'
-    ],
-    'waiting_words': [
-        'Жду ответа от Вселенной...', 'Посылаю запрос в космос...',
-        'Звёзды просят немного подождать...', 'Дай-ка подумать...',
-        'Получаю твой ответ...'
-    ],
-    'loading_words': [
-        'Генерирую цикл...',
-        'Создаю всё с нуля...',
-        'Очищаю всё лишнее...',
-        'Отлично! Начинаем...',
-        'Дай мне пару секундочек!'
-    ],
-    'farewell_words': [
-        'До новых встреч!',
-        'Заглядывай ко мне ещё!',
-        'Был рад поработать с тобой!',
-        'Ты это, заходи, если что...',
-        'Надеюсь, еще увидимся!'
     ]
 }
 

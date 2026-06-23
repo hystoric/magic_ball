@@ -32,5 +32,5 @@ A fun, interactive desktop application inspired by the famous fortune-telling Ma
    ```
 3. Run the application:
    ```bash
-   python main.py
+   python draft.py
    ```

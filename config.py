@@ -9,7 +9,7 @@ FONT_MEDIUM = ('Constantia', 25)
 FONT_SMALL = ('Constantia', 20)
 
 ENT_PARAMS = {
-    'width': 100,
+    'width': 500,
     'height': 30,
     'border_width': 0,
     'corner_radius': 40,
